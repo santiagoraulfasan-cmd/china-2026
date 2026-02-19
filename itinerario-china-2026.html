@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China 2026 — Itinerario Fasan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--crimson:#B91C1C;--gold:#C9A96E;--gold-light:#DFC08A;
+--ivory:#FAF6F1;--ink:#1C1917;--stone:#78716C;
+--jade:#065F46;--blue:#1E3A5F;--brown:#7C5B2E;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.2}
+img{max-width:100%;display:block}
+a{color:var(--crimson);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--ink);padding:0;overflow-x:auto;white-space:nowrap;border-bottom:2px solid var(--gold)}
+.nav-inner{display:flex;align-items:center;max-width:1400px;margin:0 auto}
+.nav a{color:#ccc;padding:14px 16px;font-size:.85rem;font-weight:500;transition:all .2s;display:inline-block;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.active{color:var(--gold);text-decoration:none;border-bottom-color:var(--gold)}
+.nav .nav-brand{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;padding:14px 20px 14px 16px;letter-spacing:1px}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1920&q=80') center/cover no-repeat;filter:brightness(.4)}
+.hero-content{position:relative;z-index:2;padding:2rem}
+.hero-sub{font-family:'Outfit',sans-serif;font-size:.9rem;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.hero h1{font-size:clamp(2.5rem,6vw,5rem);margin-bottom:.5rem;font-weight:300}
+.hero h1 strong{font-weight:700;color:var(--gold)}
+.hero-date{font-size:1.2rem;margin:1rem 0;opacity:.9}
+.hero-travelers{font-size:1rem;opacity:.7;margin-top:.5rem}
+.hero-line{width:60px;height:2px;background:var(--gold);margin:1.5rem auto}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--gold);font-size:.8rem;letter-spacing:3px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.5;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(-5px)}}
+
+/* SECTIONS */
+.section{max-width:1100px;margin:0 auto;padding:4rem 1.5rem}
+.section-label{font-size:.75rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.section h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1.5rem}
+.section-intro{font-size:1.05rem;color:var(--stone);max-width:700px;margin-bottom:2rem}
+
+/* FLIGHT CARD */
+.flight-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0}
+.flight-card{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 2px 20px rgba(0,0,0,.06);border-left:4px solid var(--crimson)}
+.flight-card h4{font-size:1.1rem;margin-bottom:.75rem;color:var(--crimson)}
+.flight-card .route{font-size:1.3rem;font-family:'Cormorant Garamond',serif;font-weight:700;margin:.5rem 0}
+.flight-detail{display:flex;justify-content:space-between;padding:.4rem 0;font-size:.9rem;border-bottom:1px solid #f0ece5}
+.flight-detail:last-child{border:none}
+.flight-detail span:first-child{color:var(--stone)}
+
+/* ROUTE */
+.route-visual{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin:2rem 0;padding:2rem;background:#fff;border-radius:12px;box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.route-city{text-align:center;padding:.5rem}
+.route-city .city-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700}
+.route-city .city-days{font-size:.75rem;color:var(--stone)}
+.route-arrow{color:var(--gold);font-size:1.2rem;padding:0 .5rem}
+
+/* DAY SECTIONS */
+.day{border-top:1px solid #e5e0d8;padding-top:0}
+.day-hero{height:350px;display:flex;align-items:flex-end;background-size:cover;background-position:center;position:relative;border-radius:0 0 16px 16px;overflow:hidden;margin-bottom:2rem}
+.day-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 60%)}
+.day-hero-content{position:relative;z-index:2;padding:2rem;color:#fff;width:100%}
+.day-badge{display:inline-block;background:var(--crimson);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:3px;padding:6px 14px;border-radius:4px;margin-bottom:.5rem}
+.day-hero h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.25rem}
+.day-hero .day-sub{opacity:.8;font-size:.95rem}
+
+.day-body{max-width:1100px;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:1fr 320px;gap:2rem}
+.day-main{min-width:0}
+.day-aside{display:flex;flex-direction:column;gap:1.5rem}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem;margin:1rem 0}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:#e5e0d8}
+.tl-item{position:relative;padding-bottom:1.5rem}
+.tl-item::before{content:'';position:absolute;left:-2rem;top:6px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--ivory);z-index:1;box-shadow:0 0 0 2px var(--gold)}
+.tl-time{font-size:.8rem;font-weight:600;color:var(--crimson);margin-bottom:.25rem}
+.tl-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;margin-bottom:.25rem}
+.tl-desc{font-size:.9rem;color:#555;margin-bottom:.4rem}
+.tl-price{display:inline-block;background:#fef3c7;color:#92400e;font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:20px;margin-top:.25rem}
+.tl-tip{font-size:.82rem;color:var(--jade);font-style:italic;margin-top:.3rem}
+
+/* SIDEBAR CARDS */
+.card{background:#fff;border-radius:12px;padding:1.25rem;box-shadow:0 2px 15px rgba(0,0,0,.05)}
+.card-label{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem}
+.card h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:.5rem}
+.card p{font-size:.85rem;color:var(--stone);margin-bottom:.3rem}
+.card .price-highlight{font-size:1rem;font-weight:700;color:var(--crimson)}
+.card-img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:.75rem;background:#e5e0d8}
+.card-stars{color:var(--gold);font-size:.9rem;margin-bottom:.3rem}
+
+.transport-card{border-left:3px solid var(--blue)}
+.tip-card{border-left:3px solid var(--jade);background:#f0fdf4}
+.food-card{border-left:3px solid var(--crimson);background:#fef2f2}
+
+/* BUDGET */
+.budget-table{width:100%;border-collapse:collapse;margin:1.5rem 0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.budget-table th{background:var(--ink);color:var(--gold);text-align:left;padding:14px 16px;font-size:.85rem;letter-spacing:1px}
+.budget-table td{padding:12px 16px;border-bottom:1px solid #f0ece5;font-size:.9rem}
+.budget-table tr:last-child td{border:none;font-weight:700;background:#fef9f0}
+.budget-table .num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* TIPS */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin:2rem 0}
+.tip-box{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 2px 15px rgba(0,0,0,.05)}
+.tip-box h4{font-size:1rem;margin-bottom:.75rem;color:var(--crimson)}
+.tip-box ul{list-style:none;font-size:.9rem}
+.tip-box li{padding:.3rem 0;padding-left:1.2rem;position:relative;color:#555}
+.tip-box li::before{content:'›';position:absolute;left:0;color:var(--gold);font-weight:700}
+
+/* FOOTER */
+.footer{background:var(--ink);color:#999;text-align:center;padding:3rem 1.5rem;font-size:.85rem}
+.footer .gold{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.flight-grid{grid-template-columns:1fr}
+.day-body{grid-template-columns:1fr}
+.day-hero{height:250px}
+.route-visual{flex-direction:column;gap:.5rem}
+.route-arrow{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav"><div class="nav-inner">
+<span class="nav-brand">CHINA 2026</span>
+<a href="#vuelos">Vuelos</a>
+<a href="#dia1">D1</a><a href="#dia2">D2</a><a href="#dia3">D3</a><a href="#dia4">D4</a>
+<a href="#dia5">D5</a><a href="#dia6">D6</a><a href="#dia7">D7</a><a href="#dia8">D8</a>
+<a href="#dia9">D9</a><a href="#dia10">D10</a><a href="#dia11">D11</a><a href="#dia12">D12</a>
+<a href="#dia13">D13</a><a href="#presupuesto">$</a><a href="#tips">Tips</a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero">
+<div class="hero-bg"></div>
+<div class="hero-content">
+<p class="hero-sub">Itinerario de viaje</p>
+<h1>Descubriendo <strong>China</strong></h1>
+<div class="hero-line"></div>
+<p class="hero-date">5 de Mayo — 18 de Mayo, 2026 &nbsp;·&nbsp; 13 Días</p>
+<p class="hero-travelers">Santiago Raúl Fasan &amp; Ignacio Guillermo Fasan</p>
+</div>
+<div class="hero-scroll">▼ EXPLORAR</div>
+</header>
+
+<!-- VUELOS -->
+<section class="section" id="vuelos">
+<p class="section-label">Información de vuelos</p>
+<h2>Buenos Aires → Shanghái → Buenos Aires</h2>
+<p class="section-intro">China Eastern Airlines · Clase Business · Código de reserva: <strong>LFDVOI</strong> / <strong>MCGJ5G (MU)</strong></p>
+<div class="flight-grid">
+<div class="flight-card">
+<h4>✈ IDA — MU 0746</h4>
+<div class="route">EZE → AKL → PVG</div>
+<div class="flight-detail"><span>Salida</span><span>Mar 5 May, 02:00 (EZE)</span></div>
+<div class="flight-detail"><span>Escala</span><span>Auckland, NZ (cambio de equipo)</span></div>
+<div class="flight-detail"><span>Llegada</span><span>Mié 6 May, 17:40 (PVG)</span></div>
+<div class="flight-detail"><span>Duración total</span><span>~26h 40min</span></div>
+<div class="flight-detail"><span>Aeronave</span><span>Boeing 777-300ER</span></div>
+</div>
+<div class="flight-card">
+<h4>✈ VUELTA — MU 0745</h4>
+<div class="route">PVG → AKL → EZE</div>
+<div class="flight-detail"><span>Salida</span><span>Lun 18 May, 02:00 (PVG)</span></div>
+<div class="flight-detail"><span>Escala</span><span>Auckland, NZ (cambio de equipo)</span></div>
+<div class="flight-detail"><span>Llegada</span><span>Lun 18 May, 16:30 (EZE)</span></div>
+<div class="flight-detail"><span>Duración total</span><span>~24h 00min</span></div>
+<div class="flight-detail"><span>Aeronave</span><span>Boeing 777-300ER</span></div>
+</div>
+</div>
+</section>
+
+<!-- RUTA -->
+<section class="section">
+<p class="section-label">Ruta optimizada</p>
+<h2>5 Ciudades · 11 Noches · 1 Aventura Épica</h2>
+<div class="route-visual">
+<div class="route-city"><div class="city-name">Shanghái 上海</div><div class="city-days">2 noches</div></div>
+<div class="route-arrow">→</div>
+<div class="route-city"><div class="city-name">Pekín 北京</div><div class="city-days">3 noches</div></div>
+<div class="route-arrow">→</div>
+<div class="route-city"><div class="city-name">Xi'an 西安</div><div class="city-days">2 noches</div></div>
+<div class="route-arrow">→</div>
+<div class="route-city"><div class="city-name">Chengdú 成都</div><div class="city-days">3 noches</div></div>
+<div class="route-arrow">→</div>
+<div class="route-city"><div class="city-name">Zhangjiajie 张家界</div><div class="city-days">1 noche</div></div>
+<div class="route-arrow">→</div>
+<div class="route-city"><div class="city-name">Shanghái 上海</div><div class="city-days">Regreso</div></div>
+</div>
+</section>
+
+<!-- DÍA 1 -->
+<section class="day" id="dia1">
+<div class="day-hero" style="background-image:url('https://images.unsplash.com/photo-1537531383496-f4749b8032cf?w=1400&q=80')">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 1</div>
+<h2>Miércoles 6 de Mayo — Shanghái</h2>
+<p class="day-sub">Llegada a la Perla de Oriente · Primeras impresiones en El Bund</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">17:40</div>
+<div class="tl-title">Llegada al Aeropuerto Pudong (PVG)</div>
+<div class="tl-desc">Recoger equipaje, pasar migraciones. Comprar SIM card china en el aeropuerto (China Mobile o China Unicom).</div>
+<div class="tl-price">SIM card: ¥200 (~$28 USD)</div>
+<div class="tl-tip">Tip: Descarguen Alipay y WeChat Pay antes de viajar. Son esenciales para pagos en China.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">18:30</div>
+<div class="tl-title">Traslado al hotel — Taxi o Maglev + Metro</div>
+<div class="tl-desc">Opción 1: Taxi directo (~45 min, ¥200). Opción 2: Maglev train hasta Longyang Road (¥50, 8 min a 430 km/h!) + Metro Línea 2 hasta Nanjing East Road.</div>
+<div class="tl-price">Taxi: ¥200 (~$28) · Maglev+Metro: ¥60 (~$8)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:30</div>
+<div class="tl-title">Check-in y descanso breve</div>
+<div class="tl-desc">Dejar equipaje, refrescarse después del vuelo largo. El hotel está a minutos del Bund.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">20:30</div>
+<div class="tl-title">Paseo nocturno por El Bund (外滩)</div>
+<div class="tl-desc">El paseo marítimo más icónico de China. Vista espectacular del skyline de Pudong con las Torres Shanghai, Jin Mao y el Oriental Pearl iluminados. Caminar por la costanera de 1.5 km, fotografiar los edificios coloniales europeos del lado oeste.</div>
+<div class="tl-price">Gratis</div>
+<div class="tl-tip">Tip: El Bund de noche es mágico. Las luces se encienden hasta las 23:00. Lleven la cámara lista.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">21:30</div>
+<div class="tl-title">Cena en Nanjing East Road</div>
+<div class="tl-desc">La calle peatonal más famosa de Shanghái (5.5 km). Prueben xiaolongbao (dumplings de sopa) en algún restaurante local. Recomendado: <strong>Nanxiang Steamed Bun Restaurant</strong> o cualquier local con cola — señal de calidad.</div>
+<div class="tl-price">Cena: ¥100-150/persona (~$14-21 USD)</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel · 2 noches</div>
+<div class="card-stars">★★★★</div>
+<h4>Narada Boutique Hotel Shanghai Bund</h4>
+<p>Ubicación privilegiada a 5 min caminando del Bund. Habitación twin con desayuno buffet incluido. Decoración moderna con toques chinos.</p>
+<p class="price-highlight">¥700/noche (~$97 USD)</p>
+<p>Total 2 noches: ¥1,400 (~$194 USD)</p>
+</div>
+<div class="card tip-card">
+<div class="card-label">Tip experto</div>
+<h4>Apps imprescindibles</h4>
+<p>Antes de llegar a China descargar: <strong>WeChat</strong> (mensajería + pagos), <strong>Alipay</strong> (pagos QR), <strong>DiDi</strong> (taxi), <strong>Baidu Maps</strong> (Google Maps no funciona), <strong>VPN</strong> (ExpressVPN o NordVPN — descargar ANTES, no se puede en China).</p>
+</div>
+<div class="card transport-card">
+<div class="card-label">Transporte</div>
+<h4>PVG → Hotel</h4>
+<p>Taxi: ¥200 (~$28) · 45 min</p>
+<p>Maglev + Metro: ¥60 (~$8) · 50 min</p>
+<p>DiDi (app): ¥170 (~$24) · 45 min</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 2 -->
+<section class="day" id="dia2">
+<div class="day-hero" style="background-image:url('https://images.unsplash.com/photo-1548919973-5cef591cdbc9?w=1400&q=80')">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 2</div>
+<h2>Jueves 7 de Mayo — Shanghái</h2>
+<p class="day-sub">Yu Garden · Concesión Francesa · Shanghai Tower · Nanjing Road</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">07:00</div>
+<div class="tl-title">Desayuno buffet en el hotel</div>
+<div class="tl-desc">Incluido en la tarifa. Variedad de opciones occidentales y chinas. Probar los congee (gachas de arroz), baozi (panecillos al vapor) y huevos tea.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">08:30</div>
+<div class="tl-title">Jardín Yuyuan 豫园 (Yu Garden)</div>
+<div class="tl-desc">Jardín clásico chino del siglo XVI con pabellones, estanques de carpas koi, rocallas y puentes zigzag. El Bazaar exterior tiene tiendas de artesanía y el famoso puente de los Nueve Giros. Dedicar 1.5-2 horas.</div>
+<div class="tl-price">Entrada: ¥40/persona (~$6 USD) · Temporada alta abril-junio</div>
+<div class="tl-tip">Tip: Ir temprano (abre 8:30) para evitar multitudes. El Xiaolongbao de Nanxiang dentro del bazaar es legendario.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">10:30</div>
+<div class="tl-title">Old Town y Templo del Buda de Jade 玉佛寺</div>
+<div class="tl-desc">Caminar por el casco antiguo hasta el Templo del Buda de Jade, que alberga dos budas tallados en jade blanco traídos de Birmania en 1882. Templo activo con monjes residentes.</div>
+<div class="tl-price">Entrada: ¥30/persona (~$4 USD) — ¥20 entrada + ¥10 sala del Buda</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:30</div>
+<div class="tl-title">Almuerzo en la Concesión Francesa</div>
+<div class="tl-desc">Tomar metro hasta la Antigua Concesión Francesa. Calles arboladas con plátanos, arquitectura art déco, cafeterías y boutiques. Almorzar en la zona de Tianzifang — laberinto de callejones con restaurantes y galerías.</div>
+<div class="tl-price">Almuerzo: ¥80-120/persona (~$11-17 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:30</div>
+<div class="tl-title">Paseo por Tianzifang 田子坊</div>
+<div class="tl-desc">Red de shikumen (casas tradicionales) convertidas en galerías de arte, tiendas de diseño y cafés. Perfecto para comprar souvenirs únicos y tomar fotos.</div>
+<div class="tl-price">Gratis (compras aparte)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">16:00</div>
+<div class="tl-title">Shanghai Tower 上海中心大厦 — Mirador</div>
+<div class="tl-desc">El edificio más alto de China (632m) y segundo del mundo. Subir al mirador del piso 118 (561m de altura). Vistas de 360° de todo Shanghái. El ascensor más rápido del mundo: 55 segundos hasta la cima.</div>
+<div class="tl-price">Entrada: ¥180/persona (~$25 USD)</div>
+<div class="tl-tip">Tip: Ir al atardecer (16:00-17:00) para ver la transición día-noche. Increíble para fotos.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">18:00</div>
+<div class="tl-title">Nanjing Road 南京路 al atardecer</div>
+<div class="tl-desc">Caminar por la calle peatonal más famosa de China. 5.5 km de tiendas, neones y multitudes. Desde People's Square hasta El Bund, es el corazón comercial de Shanghái.</div>
+<div class="tl-price">Gratis</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:30</div>
+<div class="tl-title">Cena en El Bund con vista al skyline</div>
+<div class="tl-desc">Cena especial en la zona del Bund. Recomendado: <strong>Lost Heaven</strong> (cocina Yunnan, terraza con vista) o <strong>Mr &amp; Mrs Bund</strong> (cocina francesa moderna). Disfrutar la vista del skyline iluminado.</div>
+<div class="tl-price">Cena especial: ¥200-350/persona (~$28-49 USD)</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel</div>
+<h4>Narada Boutique Hotel (2da noche)</h4>
+<p>Misma habitación. Aprovechar el desayuno buffet temprano mañana antes de partir a Pekín.</p>
+</div>
+<div class="card food-card">
+<div class="card-label">Comida imperdible</div>
+<h4>Xiaolongbao 小笼包</h4>
+<p>Los dumplings de sopa son EL plato de Shanghái. Morder un costado, sorber el caldo caliente, luego comer. Cuidado: ¡están hirviendo! Probar en Nanxiang (Yu Garden) o Din Tai Fung.</p>
+</div>
+<div class="card tip-card">
+<div class="card-label">Tip experto</div>
+<h4>Metro de Shanghái</h4>
+<p>El metro es limpio, barato (¥3-9 por viaje) y eficiente. Usar Alipay para pagar escaneando el QR en los molinetes. Línea 2 conecta Pudong con el centro. Horario: 5:30-22:30.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 3 -->
+<section class="day" id="dia3">
+<div class="day-hero" style="background-image:linear-gradient(135deg,#1E3A5F,#B91C1C)">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 3</div>
+<h2>Viernes 8 de Mayo — Shanghái → Pekín</h2>
+<p class="day-sub">Tren bala a 350 km/h · Primera noche en la capital imperial</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">07:00</div>
+<div class="tl-title">Desayuno y check-out</div>
+<div class="tl-desc">Desayuno buffet temprano. Check-out del hotel. Dejar equipaje en consigna si quieren explorar una hora más, o ir directo a la estación.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">08:30</div>
+<div class="tl-title">Concesión Francesa — último paseo matutino</div>
+<div class="tl-desc">Si tienen tiempo, un café en la Concesión Francesa. Caminar por Wukang Road para ver la arquitectura art déco y la famosa Wukang Mansion (edificio Normandie).</div>
+<div class="tl-price">Café: ¥30-50 (~$4-7 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">10:30</div>
+<div class="tl-title">Traslado a Shanghai Hongqiao Station 上海虹桥站</div>
+<div class="tl-desc">Metro Línea 2 o taxi. Llegar 30 min antes. La estación es enorme — seguir señales a "High-speed trains". Tener pasaporte listo para el control.</div>
+<div class="tl-price">Metro: ¥5 · Taxi: ¥80 (~$11)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:00</div>
+<div class="tl-title">Tren bala G2 Shanghái → Pekín 🚄</div>
+<div class="tl-desc">Tren de alta velocidad (350 km/h). 1,318 km en solo 4 horas y 28 minutos. Asientos amplios en primera clase, enchufe USB, WiFi, carro de comidas. Paisaje de la llanura china por la ventana.</div>
+<div class="tl-price">1ra clase: ¥933/persona (~$130 USD) · 2da clase: ¥553 (~$77)</div>
+<div class="tl-tip">Tip: Reservar en Trip.com o 12306.cn con anticipación. Los trenes G son los más rápidos. Llevar pasaporte original para abordar.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">16:28</div>
+<div class="tl-title">Llegada a Beijing South Station 北京南站</div>
+<div class="tl-desc">Taxi o metro hasta el hotel en Wangfujing (~30 min). La estación tiene metro línea 4 y 14.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">17:30</div>
+<div class="tl-title">Check-in hotel en Wangfujing</div>
+<div class="tl-desc">Instalarse en el hotel. Descanso breve antes de explorar la zona.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:00</div>
+<div class="tl-title">Wangfujing Street 王府井 — Calle de snacks</div>
+<div class="tl-desc">La calle comercial más famosa de Pekín. El Snack Street tiene puestos con escorpiones fritos, estrellas de mar, brochetas de cordero y más. No hace falta comer insectos — hay opciones deliciosas normales también.</div>
+<div class="tl-price">Snacks: ¥50-100/persona (~$7-14 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">20:30</div>
+<div class="tl-title">Cena: Pato Pekín 北京烤鸭</div>
+<div class="tl-desc">¡No pueden estar en Pekín sin probar el Pato Pekín! Recomendado: <strong>Quanjude</strong> (desde 1864, el clásico) o <strong>Da Dong</strong> (versión moderna y gourmet). El pato se trincha en la mesa — piel crujiente con tortillas, cebollín y salsa hoisin.</div>
+<div class="tl-price">Pato Pekín completo: ¥200-350 (~$28-49 USD)</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel · 3 noches</div>
+<div class="card-stars">★★★★</div>
+<h4>Novotel Beijing Peace</h4>
+<p>4 estrellas en plena calle Wangfujing. A 10 min caminando de Tiananmen y la Ciudad Prohibida. Desayuno buffet incluido. Habitaciones renovadas, excelente ubicación.</p>
+<p class="price-highlight">¥750/noche (~$104 USD)</p>
+<p>Total 3 noches: ¥2,250 (~$313 USD)</p>
+</div>
+<div class="card transport-card">
+<div class="card-label">Transporte</div>
+<h4>Shanghái → Pekín</h4>
+<p><strong>Tren bala G2/G6</strong></p>
+<p>Duración: 4h 28min</p>
+<p>1ra clase: ¥933/pers (~$130)</p>
+<p>2da clase: ¥553/pers (~$77)</p>
+<p>Total 2 pers (1ra): ¥1,866 (~$259)</p>
+</div>
+<div class="card food-card">
+<div class="card-label">Imperdible</div>
+<h4>Pato Pekín 北京烤鸭</h4>
+<p>El plato más famoso de China. Piel caramelizada y crujiente, carne jugosa. Se come envuelto en tortillas finas con cebollín y salsa dulce. Una experiencia gastronómica única.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 4 -->
+<section class="day" id="dia4">
+<div class="day-hero" style="background-image:url('https://images.unsplash.com/photo-1599571234909-29ed5d1321d6?w=1400&q=80')">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 4</div>
+<h2>Sábado 9 de Mayo — Pekín</h2>
+<p class="day-sub">Plaza Tiananmen · Ciudad Prohibida · Templo del Cielo</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">06:30</div>
+<div class="tl-title">Desayuno temprano en el hotel</div>
+<div class="tl-desc">Salir temprano para aprovechar al máximo este día intenso con los 3 sitios más importantes de Pekín.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">07:30</div>
+<div class="tl-title">Plaza Tiananmen 天安门广场</div>
+<div class="tl-desc">La plaza pública más grande del mundo (440,000 m²). Ver la ceremonia de izado de bandera al amanecer (si llegan a tiempo), el Monumento a los Héroes del Pueblo, el Mausoleo de Mao Zedong y el Gran Salón del Pueblo. Control de seguridad con pasaporte obligatorio para entrar.</div>
+<div class="tl-price">Gratis (llevar pasaporte)</div>
+<div class="tl-tip">Tip: La plaza cierra a veces por eventos. Llevar pasaporte SIEMPRE — lo piden para pasar seguridad.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">08:30</div>
+<div class="tl-title">Ciudad Prohibida 故宫 (Palacio Imperial)</div>
+<div class="tl-desc">El palacio imperial más grande del mundo: 980 edificios, 8,886 habitaciones, construido entre 1406-1420. Hogar de 24 emperadores de las dinastías Ming y Qing. Entrar por la Puerta Meridiana (sur), recorrer el Salón de la Armonía Suprema, el Jardín Imperial y salir por la Puerta de la Pureza Divina (norte). Dedicar mínimo 3-4 horas.</div>
+<div class="tl-price">Entrada: ¥60/persona (~$8 USD) — temporada alta</div>
+<div class="tl-tip">Tip: ¡RESERVAR ONLINE CON ANTICIPACIÓN en el sitio oficial! Se agotan los cupos. Máximo 80,000 visitantes/día. Reservar en: <a href="https://gugong.ktmtech.cn/" target="_blank">gugong.ktmtech.cn</a></div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:30</div>
+<div class="tl-title">Almuerzo en Jingshan Park o alrededores</div>
+<div class="tl-desc">Al salir por la puerta norte, subir a la Colina Jingshan (¥2) para la MEJOR vista panorámica de la Ciudad Prohibida. Luego almorzar en los hutongs cercanos.</div>
+<div class="tl-price">Almuerzo: ¥60-100/persona (~$8-14 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:30</div>
+<div class="tl-title">Templo del Cielo 天坛 (Temple of Heaven)</div>
+<div class="tl-desc">Obra maestra de la arquitectura Ming (1420). Donde los emperadores rezaban por buenas cosechas. La Sala de Oración por las Buenas Cosechas es icónica — triple techo circular azul sin un solo clavo. Recorrer el Altar Circular, el Muro del Eco y los jardines donde los locales practican tai chi y bailan.</div>
+<div class="tl-price">Entrada integral: ¥34/persona (~$5 USD)</div>
+<div class="tl-tip">Tip: El parque circundante es enorme y lleno de locales haciendo ejercicio, bailando y cantando ópera. Una experiencia cultural auténtica.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">17:00</div>
+<div class="tl-title">Regreso al hotel — Descanso</div>
+<div class="tl-desc">Día intenso de caminata (~20,000 pasos). Descansar en el hotel antes de la cena.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:00</div>
+<div class="tl-title">Cena en los Hutongs</div>
+<div class="tl-desc">Explorar los hutongs (callejones tradicionales) cerca de Nanluoguxiang. Restaurantes tradicionales con patios. Probar zhajiangmian (fideos con salsa de soja) y jiaozi (empanadas chinas).</div>
+<div class="tl-price">Cena: ¥80-120/persona (~$11-17 USD)</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel</div>
+<h4>Novotel Beijing Peace (2da noche)</h4>
+<p>Ubicación perfecta para hoy: a pie se llega a Tiananmen y la Ciudad Prohibida en 10 minutos.</p>
+</div>
+<div class="card tip-card">
+<div class="card-label">Importante</div>
+<h4>Ciudad Prohibida — Reserva</h4>
+<p>Las entradas se AGOTAN días antes. Reservar online con pasaporte 7 días antes en <a href="https://gugong.ktmtech.cn/" target="_blank">gugong.ktmtech.cn</a>. No se venden en el lugar. Horario: 8:30-17:00 (última entrada 16:10).</p>
+</div>
+<div class="card transport-card">
+<div class="card-label">Transporte del día</div>
+<h4>Todo a pie + Metro</h4>
+<p>Tiananmen → C. Prohibida: a pie (5 min)</p>
+<p>C. Prohibida → Templo del Cielo: Metro L5 o taxi ¥30</p>
+<p>Metro Pekín: ¥3-9 por viaje</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 5 -->
+<section class="day" id="dia5">
+<div class="day-hero" style="background-image:url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1400&q=80')">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 5</div>
+<h2>Domingo 10 de Mayo — Pekín</h2>
+<p class="day-sub">La Gran Muralla China · Sección Mutianyu · Una de las 7 maravillas del mundo</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">06:00</div>
+<div class="tl-title">Desayuno temprano — Salida a Mutianyu</div>
+<div class="tl-desc">Salir temprano para llegar antes de las multitudes. El viaje es de ~1.5 horas desde el centro de Pekín. Contratar auto privado o tomar bus 916 desde Dongzhimen.</div>
+<div class="tl-price">Auto privado ida/vuelta: ¥500-800 para 2 (~$69-111 USD)</div>
+<div class="tl-tip">Tip: Mutianyu es la MEJOR sección para turistas: restaurada, menos multitudes que Badaling, rodeada de bosques, con teleférico y tobogán. Evitar Badaling (demasiada gente).</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">08:00</div>
+<div class="tl-title">Gran Muralla — Sección Mutianyu 慕田峪长城</div>
+<div class="tl-desc">Construida en el siglo VI, restaurada en la dinastía Ming. 5,400 km de longitud total. La sección Mutianyu tiene 23 torres de vigilancia a lo largo de 2.5 km. Subir en teleférico, caminar por las almenas con vistas increíbles de montañas boscosas, y bajar en tobogán (¡sí, tobogán!).</div>
+<div class="tl-price">Entrada: ¥45/pers (~$6) · Teleférico ida/vuelta: ¥120/pers (~$17) · Tobogán bajada: ¥100/pers (~$14) · Shuttle bus: ¥15/pers (~$2)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">08:30</div>
+<div class="tl-title">Subida en teleférico + Caminata en la Muralla</div>
+<div class="tl-desc">El teleférico sube hasta la Torre 14. Desde ahí, caminar hacia el este (Torres 14→20) o hacia el oeste (Torres 14→6). Recomendación: ir hacia el este, menos gente y torres más espectaculares. Caminar 2-3 horas a su ritmo.</div>
+<div class="tl-tip">Tip: Llevar agua, protector solar y calzado cómodo. Hay escalones empinados. Las mejores fotos son desde las Torres 18-20 donde la muralla serpentea por las crestas.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">11:30</div>
+<div class="tl-title">Bajada en tobogán 🎢</div>
+<div class="tl-desc">¡La forma más divertida de bajar de la Gran Muralla! Un tobogán de acero inoxidable de 1,580 metros que serpentea montaña abajo. Controlen la velocidad con el freno de mano. Experiencia única e inolvidable.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:30</div>
+<div class="tl-title">Almuerzo al pie de la Muralla</div>
+<div class="tl-desc">Restaurantes al pie de Mutianyu. Probar la trucha arcoíris local o platos de la cocina del norte de China.</div>
+<div class="tl-price">Almuerzo: ¥60-100/persona (~$8-14 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:00</div>
+<div class="tl-title">Regreso a Pekín</div>
+<div class="tl-desc">Viaje de vuelta ~1.5 horas. Descansar en el auto.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">16:00</div>
+<div class="tl-title">Nanluoguxiang Hutong 南锣鼓巷</div>
+<div class="tl-desc">Hutong (callejón) más popular de Pekín. 800 metros de tiendas, cafés, bares y street food. Explorar los callejones laterales para ver la vida tradicional pekinesa. Comprar souvenirs.</div>
+<div class="tl-price">Gratis (compras aparte)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:00</div>
+<div class="tl-title">Cena — Hot Pot pekinés</div>
+<div class="tl-desc">Probar el hot pot estilo Pekín (cobre, con caldo de cordero). Diferente al de Sichuan — menos picante pero igual de delicioso. Recomendado: Donglaishun.</div>
+<div class="tl-price">Cena hot pot: ¥120-180/persona (~$17-25 USD)</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel</div>
+<h4>Novotel Beijing Peace (3ra noche)</h4>
+<p>Última noche en Pekín. Preparar equipaje para el tren a Xi'an de mañana.</p>
+</div>
+<div class="card tip-card">
+<div class="card-label">Dato clave</div>
+<h4>La Gran Muralla — Números</h4>
+<p>Longitud total: 21,196 km. Construida a lo largo de 2,000 años. La sección Mutianyu: altitud 535-764m. 23 torres de vigilancia. Es Patrimonio UNESCO desde 1987 y una de las 7 Maravillas del Mundo Moderno.</p>
+</div>
+<div class="card">
+<div class="card-label">Resumen costos día</div>
+<h4>Gran Muralla (por persona)</h4>
+<p>Entrada: ¥45</p>
+<p>Teleférico: ¥120</p>
+<p>Tobogán: ¥100</p>
+<p>Shuttle: ¥15</p>
+<p>Transporte privado: ¥300</p>
+<p class="price-highlight">Total: ¥580/pers (~$81 USD)</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 6 -->
+<section class="day" id="dia6">
+<div class="day-hero" style="background-image:linear-gradient(135deg,#7C5B2E,#C9A96E)">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 6</div>
+<h2>Lunes 11 de Mayo — Pekín → Xi'an</h2>
+<p class="day-sub">Tren bala a la antigua capital · Barrio Musulmán · Pagoda del Ganso Salvaje</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">07:00</div>
+<div class="tl-title">Desayuno y check-out</div>
+<div class="tl-desc">Último desayuno en Pekín. Check-out y traslado a Beijing West Station (metro L1 o L9, 30 min).</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">09:00</div>
+<div class="tl-title">Tren bala Pekín → Xi'an 🚄</div>
+<div class="tl-desc">Tren G desde Beijing West a Xi'an North. Atraviesa la meseta de Loess y las montañas Qinling. ~4.5 horas de viaje. Primera clase con asientos reclinables, WiFi y servicio de comidas.</div>
+<div class="tl-price">1ra clase: ¥824/persona (~$114 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">13:30</div>
+<div class="tl-title">Llegada a Xi'an North Station</div>
+<div class="tl-desc">Metro Línea 2 hasta Bell Tower (30 min, ¥4) o taxi (¥40-60). Xi'an fue la capital de 13 dinastías y el inicio de la Ruta de la Seda.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:30</div>
+<div class="tl-title">Check-in y almuerzo en el Barrio Musulmán 回民街</div>
+<div class="tl-desc">El Barrio Musulmán Hui es uno de los mercados de comida callejera más vibrantes de China. Calles estrechas llenas de puestos con cordero asado, roujiamo (hamburguesa china), yangrou paomo (sopa de pan con cordero), y biangbiang mian (fideos anchos de cinturón). Probar TODO.</div>
+<div class="tl-price">Street food: ¥50-80/persona (~$7-11 USD)</div>
+<div class="tl-tip">Tip: El Barrio Musulmán es seguro y amigable. Los vendedores son de la etnia Hui (musulmanes chinos). La comida es halal y excelente. Los roujiamo cuestan ¥8-15 cada uno.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">17:00</div>
+<div class="tl-title">Torres de la Campana y del Tambor 钟楼 鼓楼</div>
+<div class="tl-desc">El centro geográfico de la antigua Xi'an. La Torre de la Campana (1384) y la Torre del Tambor (1380) están una frente a la otra. Subir a una o ambas para vistas de la ciudad al atardecer.</div>
+<div class="tl-price">Entrada combinada: ¥50/persona (~$7 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:00</div>
+<div class="tl-title">Gran Pagoda del Ganso Salvaje 大雁塔 — Show de fuentes</div>
+<div class="tl-desc">Pagoda budista del año 652 (dinastía Tang). De noche hay un espectáculo de fuentes musicales en la plaza norte — el show de fuentes más grande de Asia. Agua, luces y música sincronizados.</div>
+<div class="tl-price">Gratis (show de fuentes) · Entrada pagoda: ¥40</div>
+<div class="tl-tip">Tip: El show de fuentes es a las 21:00 en verano (mayo). Llegar 20 min antes para buen lugar. ¡Espectacular!</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">21:30</div>
+<div class="tl-title">Cena nocturna en el Barrio Musulmán</div>
+<div class="tl-desc">El barrio cobra vida de noche con más puestos abiertos. Probar los persimmon cakes (柿子饼), las nueces confitadas y el yogur local.</div>
+<div class="tl-price">Cena: ¥50-80/persona (~$7-11 USD)</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel · 2 noches</div>
+<div class="card-stars">★★★★</div>
+<h4>Bell Tower Hotel Xi'an</h4>
+<p>Hotel histórico 4 estrellas junto a la Torre de la Campana. A 2 minutos del Barrio Musulmán. Desayuno buffet incluido. Ubicación inmejorable en el corazón de Xi'an.</p>
+<p class="price-highlight">¥580/noche (~$81 USD)</p>
+<p>Total 2 noches: ¥1,160 (~$161 USD)</p>
+</div>
+<div class="card transport-card">
+<div class="card-label">Transporte</div>
+<h4>Pekín → Xi'an</h4>
+<p><strong>Tren bala G serie</strong></p>
+<p>Beijing West → Xi'an North</p>
+<p>Duración: ~4h 30min</p>
+<p>1ra clase: ¥824/pers (~$114)</p>
+<p>Total 2 pers: ¥1,648 (~$229)</p>
+</div>
+<div class="card food-card">
+<div class="card-label">Imperdible</div>
+<h4>Roujiamo 肉夹馍</h4>
+<p>La "hamburguesa china" — pan crujiente relleno de cerdo o cordero estofado durante horas con especias. Simple, barato (¥8-15) y absolutamente adictivo. El street food más famoso de Xi'an.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 7 -->
+<section class="day" id="dia7">
+<div class="day-hero" style="background-image:linear-gradient(135deg,#8B4513,#D2691E)">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 7</div>
+<h2>Martes 12 de Mayo — Xi'an</h2>
+<p class="day-sub">Guerreros de Terracota · Muralla de la ciudad en bicicleta</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">07:00</div>
+<div class="tl-title">Desayuno y salida temprana</div>
+<div class="tl-desc">Desayuno en el hotel. Salir temprano para los Guerreros de Terracota — el sitio más visitado de Xi'an.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">08:00</div>
+<div class="tl-title">Traslado a los Guerreros de Terracota</div>
+<div class="tl-desc">Bus turístico 306 (游5) desde la estación de tren de Xi'an. Viaje ~1 hora, ¥8. O taxi/DiDi ~¥150 (45 min). El museo está a 40 km al este de la ciudad.</div>
+<div class="tl-price">Bus 306: ¥8/pers · Taxi: ¥150 (~$21)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">09:00</div>
+<div class="tl-title">Museo de los Guerreros de Terracota 兵马俑</div>
+<div class="tl-desc">Descubierto en 1974 por un campesino cavando un pozo. Más de 8,000 soldados de terracota a tamaño real, cada uno con rostro único, construidos para proteger al Emperador Qin Shi Huang en el más allá (210 a.C.). Tres fosos principales:<br><br><strong>Foso 1:</strong> El más grande e impresionante — 6,000 guerreros en formación militar. La vista al entrar es sobrecogedora.<br><strong>Foso 2:</strong> Caballería, arqueros e infantería. Más variedad de figuras.<br><strong>Foso 3:</strong> El cuartel general — oficiales de alto rango.<br><strong>Sala de los Carros de Bronce:</strong> Dos carros de bronce a escala 1:2, increíblemente detallados.</div>
+<div class="tl-price">Entrada: ¥120/persona (~$17 USD) — incluye los 3 fosos + Mausoleo + shuttle</div>
+<div class="tl-tip">Tip: Contratar audio guía (¥30) o guía en español/inglés (¥150 para grupo). Empezar por el Foso 1 — la primera impresión es lo mejor. Dedicar 3 horas mínimo. Patrimonio UNESCO desde 1987.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:30</div>
+<div class="tl-title">Almuerzo cerca del museo</div>
+<div class="tl-desc">Restaurantes al lado del museo. Probar los biangbiang mian (fideos anchos de Xi'an, el carácter más complejo del chino).</div>
+<div class="tl-price">Almuerzo: ¥40-60/persona (~$6-8 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:00</div>
+<div class="tl-title">Regreso a Xi'an</div>
+<div class="tl-desc">Bus o taxi de vuelta. 45 min - 1 hora según tráfico.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">15:30</div>
+<div class="tl-title">Muralla de la Ciudad en bicicleta 🚲 城墙</div>
+<div class="tl-desc">La muralla medieval mejor conservada de China. 14 km de perímetro, 12 metros de alto, 600 años de antigüedad. Alquilar bicicletas y recorrer el circuito completo en ~1.5-2 horas. Vista de la ciudad antigua desde las almenas. Una de las mejores experiencias en Xi'an.</div>
+<div class="tl-price">Entrada muralla: ¥54/pers (~$8) · Alquiler bici: ¥45/2h (~$6)</div>
+<div class="tl-tip">Tip: La mejor hora para la muralla en bici es al atardecer (17:00-19:00). Las luces se encienden y la vista es mágica. Devolver la bici en cualquier punto de alquiler.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">18:30</div>
+<div class="tl-title">Cena de despedida en Xi'an</div>
+<div class="tl-desc">Última cena en Xi'an. Volver al Barrio Musulmán para una última ronda de street food o sentarse en un restaurante para probar el hot pot de Xi'an (guoba — arroz crujiente con sopa encima).</div>
+<div class="tl-price">Cena: ¥80-120/persona (~$11-17 USD)</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel</div>
+<h4>Bell Tower Hotel (2da noche)</h4>
+<p>Preparar equipaje esta noche. Mañana salida temprana en tren a Chengdú.</p>
+</div>
+<div class="card tip-card">
+<div class="card-label">Dato histórico</div>
+<h4>Guerreros de Terracota</h4>
+<p>El Primer Emperador Qin Shi Huang ordenó la construcción de su tumba con 700,000 trabajadores durante 38 años. Cada guerrero tiene rostro, peinado y expresión únicos. Se estima que aún hay miles sin excavar.</p>
+</div>
+<div class="card">
+<div class="card-label">Resumen costos día</div>
+<h4>Xi'an (por persona)</h4>
+<p>Guerreros: ¥120</p>
+<p>Transporte museo: ¥80</p>
+<p>Muralla: ¥54</p>
+<p>Bicicleta: ¥45</p>
+<p>Comidas: ¥150</p>
+<p class="price-highlight">Total: ~¥449/pers (~$62 USD)</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 8 -->
+<section class="day" id="dia8">
+<div class="day-hero" style="background-image:linear-gradient(135deg,#065F46,#059669)">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 8</div>
+<h2>Miércoles 13 de Mayo — Xi'an → Chengdú</h2>
+<p class="day-sub">Tren por las montañas Qinling · Jinli Street · ¡Primer Hot Pot de Sichuan!</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">07:00</div>
+<div class="tl-title">Desayuno y check-out Xi'an</div>
+<div class="tl-desc">Desayuno en el hotel. Check-out y taxi/metro a Xi'an North Station.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">09:00</div>
+<div class="tl-title">Tren bala Xi'an → Chengdú 🚄</div>
+<div class="tl-desc">Una de las rutas de tren más espectaculares de China. El tren atraviesa las montañas Qinling mediante túneles y puentes impresionantes. ~3.5 horas. Paisaje de montañas y valles verdes.</div>
+<div class="tl-price">1ra clase: ¥420/persona (~$58 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:30</div>
+<div class="tl-title">Llegada a Chengdu East Station</div>
+<div class="tl-desc">Metro o taxi al hotel. Chengdú: capital de Sichuan, tierra de pandas, comida picante y estilo de vida relajado. UNESCO Creative City of Gastronomy.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">13:30</div>
+<div class="tl-title">Check-in y almuerzo local</div>
+<div class="tl-desc">Probar Dan Dan Mian (fideos dan dan) — fideos con salsa picante de sésamo y cerdo picado. El plato casual más famoso de Sichuan. Un bol cuesta ¥12-20.</div>
+<div class="tl-price">Almuerzo: ¥30-50/persona (~$4-7 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">15:00</div>
+<div class="tl-title">Jinli Ancient Street 锦里古街</div>
+<div class="tl-desc">Calle peatonal reconstruida al estilo de la dinastía Qing. 550 metros de tiendas de artesanía, snacks callejeros, casas de té y espectáculos. Probar: sandalias de conejo (兔头), brochetas ma la, y algodón de azúcar artístico. Junto al Templo de Wuhou.</div>
+<div class="tl-price">Gratis (snacks ¥5-20 cada uno)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">16:30</div>
+<div class="tl-title">Templo de Wuhou 武侯祠</div>
+<div class="tl-desc">Templo dedicado a Zhuge Liang, el legendario estratega militar de los Tres Reinos (220-280 d.C.). Hermosos jardines, bonsáis y arquitectura clásica. Si les interesa la historia de los Tres Reinos, es fascinante.</div>
+<div class="tl-price">Entrada: ¥50/persona (~$7 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:00</div>
+<div class="tl-title">🔥 HOT POT DE SICHUAN — ¡La experiencia definitiva!</div>
+<div class="tl-desc">EL momento gastronómico del viaje. El hot pot de Sichuan es un caldo INTENSAMENTE picante con pimienta de Sichuan (málà — adormece y pica). Se hierven carnes, vegetales, tofu y fideos en la mesa.<br><br>Recomendado: <strong>Xiaolongkan 小龙坎</strong> (auténtico local, colas largas) o <strong>Haidilao 海底捞</strong> (servicio legendario: espectáculo de fideos, manicura gratis mientras esperan, servicio impecable).<br><br>Pedir: caldo mitad picante/mitad suave (鸳鸯锅 yuanyang guo), carne de res en láminas, tripas, tofu brain, noodles, vegetales de hoja.</div>
+<div class="tl-price">Hot pot: ¥150-200/persona (~$21-28 USD)</div>
+<div class="tl-tip">Tip: Si no toleran MUCHO picante, pedir el caldo mitad y mitad (yuanyang). El lado blanco no pica. ¡Pero anímense a probar el rojo! La pimienta de Sichuan adormece la lengua — sensación única.</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel · 3 noches</div>
+<div class="card-stars">★★★★</div>
+<h4>Dorsett Chengdu</h4>
+<p>4 estrellas moderno cerca de Chunxi Road y Taikoo Li. Desayuno buffet incluido. Acceso fácil al metro. Habitaciones amplias y cómodas.</p>
+<p class="price-highlight">¥550/noche (~$76 USD)</p>
+<p>Total 3 noches: ¥1,650 (~$229 USD)</p>
+</div>
+<div class="card transport-card">
+<div class="card-label">Transporte</div>
+<h4>Xi'an → Chengdú</h4>
+<p><strong>Tren bala D/G serie</strong></p>
+<p>Xi'an North → Chengdu East</p>
+<p>Duración: ~3h 30min</p>
+<p>1ra clase: ¥420/pers (~$58)</p>
+<p>Total 2 pers: ¥840 (~$117)</p>
+</div>
+<div class="card food-card">
+<div class="card-label">Capital del picante</div>
+<h4>Comida de Sichuan 川菜</h4>
+<p>La cocina más famosa de China. Sabores ma-la (adormecedor-picante). Imperdibles: Hot Pot, Mapo Tofu, Dan Dan Mian, Kung Pao Chicken, Twice-Cooked Pork. Chengdú es UNESCO City of Gastronomy.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 9 -->
+<section class="day" id="dia9">
+<div class="day-hero" style="background-image:url('https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=1400&q=80')">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 9</div>
+<h2>Jueves 14 de Mayo — Chengdú</h2>
+<p class="day-sub">Base de Pandas Gigantes · Kuanzhai Alley · Ópera de Sichuan</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">06:00</div>
+<div class="tl-title">¡Desayuno TEMPRANÍSIMO!</div>
+<div class="tl-desc">Hoy es clave madrugar. Los pandas son más activos ANTES de las 10 AM durante el desayuno de bambú. Después se duermen. Desayuno rápido en el hotel y salir a las 6:30.</div>
+<div class="tl-tip">Tip: MADRUGAR es la clave para ver pandas activos. Después de las 10 se duermen y no hacen nada. El esfuerzo vale 100% la pena.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">07:00</div>
+<div class="tl-title">Base de Investigación de Pandas Gigantes 大熊猫繁育研究基地</div>
+<div class="tl-desc">¡EL HIGHLIGHT para amantes de animales! Hogar de más de 200 pandas gigantes y rojos. Ver pandas bebé (si hay crías), pandas adultos comiendo bambú, pandas rojos jugando. El recinto de crías es lo más tierno del planeta. La base replica su hábitat natural con bambú y vegetación subtropical.</div>
+<div class="tl-price">Entrada: ¥55/persona (~$8 USD)</div>
+<div class="tl-tip">Tip: Ir directo al recinto de crías (Panda Moonlight Nursery) y al Panda House 14. Los pandas bebé son la estrella. Tomar el shuttle eléctrico (¥10) dentro del parque — es grande. Dedicar 2-3 horas.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">10:30</div>
+<div class="tl-title">Regreso al centro — People's Park 人民公园</div>
+<div class="tl-desc">Donde los locales de Chengdú viven su famoso estilo de vida relajado. Sentarse en una casa de té (¥15-30 una taza), ver a los jubilados bailar, jugar mahjong y hacer tai chi. Matchmaking corner donde los padres buscan pareja para sus hijos (fascinante culturalmente).</div>
+<div class="tl-price">Té: ¥15-30/persona (~$2-4 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:00</div>
+<div class="tl-title">Almuerzo: Mapo Tofu original</div>
+<div class="tl-desc">Probar el Mapo Tofu en su ciudad natal. Recomendado: <strong>Chen Mapo Tofu 陈麻婆豆腐</strong> (el restaurante original desde 1862). Tofu sedoso en salsa picante con carne picada y pimienta de Sichuan.</div>
+<div class="tl-price">Almuerzo: ¥50-80/persona (~$7-11 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:00</div>
+<div class="tl-title">Kuanzhai Alley 宽窄巷子 (Callejones Ancho y Angosto)</div>
+<div class="tl-desc">Tres callejones paralelos restaurados de la dinastía Qing: Kuan (ancho), Zhai (angosto) y Jing (pozo). Casas de patio, tiendas de artesanía, limpieza de oídos tradicional, ópera callejera y street food. Muy fotogénico.</div>
+<div class="tl-price">Gratis (snacks ¥5-30)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">17:00</div>
+<div class="tl-title">Descanso en el hotel</div>
+<div class="tl-desc">Descansar antes del show nocturno. Ducharse y cambiarse.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:30</div>
+<div class="tl-title">Ópera de Sichuan 川剧 — Show de cambio de máscaras</div>
+<div class="tl-desc">¡Experiencia cultural imperdible! La Ópera de Sichuan es famosa por el <strong>bianlian</strong> (变脸) — cambio de máscaras. Los artistas cambian de máscara en fracciones de segundo con movimientos imperceptibles. También: sombras chinescas, acrobacia, comedia y escupir fuego.<br><br>Recomendado: <strong>Shufeng Yayun Opera House</strong> en el Cultural Park. Show de 1.5 horas.</div>
+<div class="tl-price">Entrada: ¥260/persona (~$36 USD) — asiento VIP con té incluido (Shufeng Yayun)</div>
+<div class="tl-tip">Tip: El cambio de máscaras es un secreto nacional — nadie sabe exactamente cómo se hace. Sentarse en las primeras filas para intentar descifrar el truco. ¡Imposible!</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel</div>
+<h4>Dorsett Chengdu (2da noche)</h4>
+<p>Ubicación céntrica perfecta para hoy — fácil acceso a la base de pandas por la mañana y al teatro por la noche.</p>
+</div>
+<div class="card tip-card">
+<div class="card-label">Pandas — Datos</div>
+<h4>Panda Gigante 大熊猫</h4>
+<p>Solo quedan ~1,860 en estado salvaje + ~600 en cautiverio. Comen 12-38 kg de bambú por día. Duermen 10-16 horas. Las crías nacen del tamaño de una barra de manteca (100g). Chengdú es el centro mundial de conservación.</p>
+</div>
+<div class="card">
+<div class="card-label">Transporte del día</div>
+<h4>Movimiento interno</h4>
+<p>Hotel → Pandas: Taxi ¥50 (30 min)</p>
+<p>Pandas → Centro: Metro + taxi ¥30</p>
+<p>Hotel → Teatro: Taxi ¥20</p>
+<p>Total transporte: ~¥100</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 10 -->
+<section class="day" id="dia10">
+<div class="day-hero" style="background-image:linear-gradient(135deg,#065F46,#7C5B2E)">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 10</div>
+<h2>Viernes 15 de Mayo — Excursión Leshan</h2>
+<p class="day-sub">Buda Gigante de Leshan · La estatua de piedra más grande del mundo</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">07:00</div>
+<div class="tl-title">Desayuno y salida a Leshan</div>
+<div class="tl-desc">Tren de alta velocidad desde Chengdu East/South hasta Leshan. Solo 1 hora de viaje. Muy frecuente (cada 30 min). O contratar auto privado (~1.5 horas por autopista).</div>
+<div class="tl-price">Tren: ¥54/persona (~$8 USD) · Auto privado ida/vuelta: ¥600 (~$83)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">09:00</div>
+<div class="tl-title">Buda Gigante de Leshan 乐山大佛</div>
+<div class="tl-desc">La estatua de Buda de piedra más grande del mundo: 71 metros de alto, tallada en el acantilado durante 90 años (713-803 d.C.). Patrimonio UNESCO. Ubicada en la confluencia de tres ríos.<br><br><strong>Recorrido recomendado:</strong><br>1. Subir al mirador superior — vista de frente al Buda<br>2. Bajar por las escaleras talladas en la roca junto al Buda (Jiuqu Plank Road) — se pasa junto a su rodilla, mano y pies<br>3. Los pies del Buda: su dedo del pie mide 1.6 metros<br>4. Subir por el otro lado</div>
+<div class="tl-price">Entrada: ¥80/persona (~$11 USD)</div>
+<div class="tl-tip">Tip: Las escaleras junto al Buda pueden tener 1-2 horas de cola en temporada alta. Llegar TEMPRANO. La bajada es empinada — calzado con agarre. Para perspectiva completa, combinar con el paseo en barco.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">11:00</div>
+<div class="tl-title">Paseo en barco por el río 🚢</div>
+<div class="tl-desc">Tomar un barco turístico para ver al Buda desde el río — la única forma de ver la estatua completa de frente. La vista es impresionante: el Buda sentado serenamente sobre las aguas en el acantilado. Duración ~30 min.</div>
+<div class="tl-price">Barco: ¥70/persona (~$10 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:00</div>
+<div class="tl-title">Almuerzo en Leshan</div>
+<div class="tl-desc">Leshan es famosa por su cocina local. Probar: <strong>Bobo Chicken</strong> (钵钵鸡) — brochetas frías en aceite de chile, y <strong>Tian Pi Duck</strong> (甜皮鸭) — pato glaseado dulce. Delicias locales únicas.</div>
+<div class="tl-price">Almuerzo: ¥50-80/persona (~$7-11 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:00</div>
+<div class="tl-title">Regreso a Chengdú</div>
+<div class="tl-desc">Tren de vuelta ~1 hora. Llegar a Chengdú ~15:30.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">16:00</div>
+<div class="tl-title">Tarde libre — Chunxi Road 春熙路</div>
+<div class="tl-desc">Centro comercial moderno de Chengdú. Shopping, ver la escultura del panda gigante trepando el edificio IFS, tomar un café en Taikoo Li (zona de diseño y moda). La IFS Panda es icónica — perfecta para fotos.</div>
+<div class="tl-price">Gratis (compras aparte)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:00</div>
+<div class="tl-title">Última cena en Chengdú — Otro Hot Pot o cocina local</div>
+<div class="tl-desc">Noche libre. Opciones: otro hot pot (¿por qué no?), o probar Kung Pao Chicken (宫保鸡丁) en su versión original de Sichuan — muy diferente a la occidental. O cenar en un restaurante elegante de cocina sichuanesa moderna.</div>
+<div class="tl-price">Cena: ¥100-200/persona (~$14-28 USD)</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel</div>
+<h4>Dorsett Chengdu (3ra noche)</h4>
+<p>Última noche en Chengdú. Preparar equipaje — mañana vuelo temprano a Zhangjiajie.</p>
+</div>
+<div class="card tip-card">
+<div class="card-label">Dato histórico</div>
+<h4>Buda de Leshan</h4>
+<p>71m de alto (más que la Estatua de la Libertad sin pedestal). Tallado para calmar las aguas turbulentas de tres ríos convergentes. Cada oreja mide 7m. Uñas del pie: 1.6m. Sistema de drenaje oculto dentro de la estatua para evitar erosión. Patrimonio UNESCO.</p>
+</div>
+<div class="card transport-card">
+<div class="card-label">Transporte</div>
+<h4>Chengdú ↔ Leshan</h4>
+<p><strong>Tren alta velocidad C/G</strong></p>
+<p>Ida: ~1 hora · ¥54/pers</p>
+<p>Vuelta: ~1 hora · ¥54/pers</p>
+<p>Total 2 pers ida/vuelta: ¥216 (~$30)</p>
+<p>Taxi estación-Buda: ¥30</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 11 -->
+<section class="day" id="dia11">
+<div class="day-hero" style="background-image:url('https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=1400&q=80')">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 11</div>
+<h2>Sábado 16 de Mayo — Chengdú → Zhangjiajie</h2>
+<p class="day-sub">Vuelo a las montañas Avatar · Montaña Tianmen · Puerta del Cielo</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">06:00</div>
+<div class="tl-title">Desayuno, check-out y traslado al aeropuerto</div>
+<div class="tl-desc">Vuelo temprano. Taxi al aeropuerto Chengdu Tianfu (TFU) ~45 min. Check-in 2 horas antes del vuelo.</div>
+<div class="tl-price">Taxi al aeropuerto: ¥100 (~$14 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">08:30</div>
+<div class="tl-title">Vuelo Chengdú → Zhangjiajie ✈</div>
+<div class="tl-desc">Vuelo directo ~1.5 horas. Airlines: Sichuan Airlines o Air China. Llegada al aeropuerto Zhangjiajie Hehua (DYG). Es un aeropuerto pequeño. Taxi al hotel ~30 min.</div>
+<div class="tl-price">Vuelo: ~¥800-1,200/persona (~$111-167 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">10:30</div>
+<div class="tl-title">Llegada y check-in en Zhangjiajie</div>
+<div class="tl-desc">Check-in rápido. Dejar equipaje. Prepararse para Tianmen Mountain — calzado cómodo, cámara, agua.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:00</div>
+<div class="tl-title">Almuerzo local y traslado</div>
+<div class="tl-desc">Almuerzo rápido cerca del hotel. Probar la cocina de Hunan — similar a Sichuan pero con más vinagre y ajo.</div>
+<div class="tl-price">Almuerzo: ¥40-60/persona (~$6-8 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">13:00</div>
+<div class="tl-title">Montaña Tianmen 天门山 — La Puerta del Cielo</div>
+<div class="tl-desc">Una de las montañas más espectaculares de China. Puntos imperdibles:<br><br><strong>1. Teleférico más largo del mundo</strong> — 7,455 metros de longitud, 28 minutos de ascenso sobre bosques, acantilados y la ciudad. Vistas de vértigo.<br><br><strong>2. Glass Skywalk 玻璃栈道</strong> — Pasarela de vidrio a 1,430m de altura pegada al acantilado. Se ve el abismo bajo los pies. Cubrezapatos obligatorios (¥5).<br><br><strong>3. Cueva Tianmen (Puerta del Cielo)</strong> — Arco natural de 131m de alto y 57m de ancho en la montaña. Se accede subiendo 999 escalones (escalera al cielo). La vista a través del arco es mística.<br><br><strong>4. Carretera de las 99 Curvas</strong> — 11 km de carretera serpenteante con 99 curvas cerradas. Subir/bajar en bus.</div>
+<div class="tl-price">Entrada (incluye teleférico + bus): ¥288/persona (~$40 USD) · Cubrezapatos glass skywalk: ¥5</div>
+<div class="tl-tip">Tip: El teleférico puede cerrar por mal clima o viento fuerte. Verificar condiciones antes de ir. Si cierran el teleférico, se sube en bus por la carretera de 99 curvas (igual de espectacular).</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">18:00</div>
+<div class="tl-title">Descenso y regreso al hotel</div>
+<div class="tl-desc">Bajar en teleférico o bus. La experiencia completa toma 4-5 horas.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:30</div>
+<div class="tl-title">Cena en Zhangjiajie</div>
+<div class="tl-desc">Cocina de Hunan: probar el cured meat (腊肉), tofu frito local y pescado del río. El restaurante del hotel o locales cercanos. Descansar temprano — mañana hay que madrugar.</div>
+<div class="tl-price">Cena: ¥80-120/persona (~$11-17 USD)</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Hotel · 1 noche</div>
+<div class="card-stars">★★★★</div>
+<h4>Pullman Zhangjiajie</h4>
+<p>Resort 4 estrellas cerca de la ciudad. Habitaciones amplias con vista a montañas. Desayuno buffet incluido. Piscina y spa para descansar después de la caminata.</p>
+<p class="price-highlight">¥650/noche (~$90 USD)</p>
+</div>
+<div class="card transport-card">
+<div class="card-label">Transporte</div>
+<h4>Chengdú → Zhangjiajie</h4>
+<p><strong>Vuelo directo</strong></p>
+<p>TFU → DYG · ~1h 30min</p>
+<p>~¥1,000/pers (~$139)</p>
+<p>Total 2 pers: ¥2,000 (~$278)</p>
+<p>Taxi aeropuerto-hotel: ¥80</p>
+</div>
+<div class="card tip-card">
+<div class="card-label">Dato fascinante</div>
+<h4>999 Escalones</h4>
+<p>Los 999 escalones a la Cueva Tianmen representan el número supremo en la cultura china. 9 es el número del emperador y del cielo. Subir los 999 escalones simboliza "llegar al cielo". ¡Vale cada peldaño!</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 12 -->
+<section class="day" id="dia12">
+<div class="day-hero" style="background-image:linear-gradient(135deg,#1F4E3D,#065F46)">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 12</div>
+<h2>Domingo 17 de Mayo — Zhangjiajie → Shanghái</h2>
+<p class="day-sub">Gran Cañón · Puente de Vidrio · Vuelo de regreso a Shanghái</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">06:30</div>
+<div class="tl-title">Desayuno temprano y check-out</div>
+<div class="tl-desc">Dejar equipaje en recepción (o llevar mochila liviana). Salir temprano al Gran Cañón para evitar multitudes.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">07:30</div>
+<div class="tl-title">Traslado al Gran Cañón de Zhangjiajie</div>
+<div class="tl-desc">Taxi o bus turístico. El cañón está a ~40 min del centro. Llegar temprano es clave — el puente de vidrio tiene cupo limitado.</div>
+<div class="tl-price">Taxi: ¥100 (~$14 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">08:30</div>
+<div class="tl-title">Gran Cañón de Zhangjiajie + Puente de Vidrio 张家界大峡谷</div>
+<div class="tl-desc"><strong>Puente de Vidrio:</strong> El puente de vidrio más largo y alto del mundo — 430 metros de largo, 300 metros sobre el cañón, 6 metros de ancho. Caminar sobre vidrio transparente mirando el abismo debajo. Experiencia de adrenalina pura.<br><br><strong>Gran Cañón:</strong> Sendero descendente por el cañón con cascadas, piscinas naturales, acantilados y vegetación subtropical. El recorrido completo toma 2-3 horas cuesta abajo. Paisajes de película.</div>
+<div class="tl-price">Gran Cañón + Puente de Vidrio: ¥178/persona (~$25 USD) — incluye seguro</div>
+<div class="tl-tip">Tip: No llevar tacones ni sandalias al puente de vidrio. Los objetos sueltos (celulares, cámaras) deben sujetarse bien. ¡Reservar ticket online con anticipación — cupos limitados!</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">12:00</div>
+<div class="tl-title">Almuerzo rápido y regreso al hotel</div>
+<div class="tl-desc">Almuerzo cerca del cañón. Recoger equipaje del hotel.</div>
+<div class="tl-price">Almuerzo: ¥40-60/persona (~$6-8 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:00</div>
+<div class="tl-title">Traslado al aeropuerto DYG</div>
+<div class="tl-desc">Taxi al aeropuerto (~30 min). Check-in para vuelo a Shanghái.</div>
+<div class="tl-price">Taxi: ¥60 (~$8 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">16:00</div>
+<div class="tl-title">Vuelo Zhangjiajie → Shanghái ✈</div>
+<div class="tl-desc">Vuelo directo a Shanghai Pudong (PVG). ~2 horas. Airlines: China Eastern, Shanghai Airlines o Juneyao.</div>
+<div class="tl-price">Vuelo: ~¥1,200/persona (~$167 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">18:00</div>
+<div class="tl-title">Llegada a Shanghái Pudong (PVG)</div>
+<div class="tl-desc">De vuelta donde empezó todo. Última noche antes del regreso.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:00</div>
+<div class="tl-title">Última cena en Shanghái + despedida</div>
+<div class="tl-desc">Cena especial de despedida. Opciones: volver al Bund para una última vista del skyline, o cenar en Pudong cerca del aeropuerto. Si están en el Bund: <strong>M on the Bund</strong> para una cena con vista panorámica.</div>
+<div class="tl-price">Cena: ¥150-300/persona (~$21-42 USD)</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">22:00</div>
+<div class="tl-title">Traslado a PVG — Check-in vuelo internacional</div>
+<div class="tl-desc">Ir al aeropuerto Pudong. El vuelo sale a las 02:00 del 18 de mayo. Llegar 3 horas antes. Como viajan en Business Class, tienen acceso al <strong>China Eastern Business Class Lounge</strong> — duchas, comida, bebidas y sillones reclinables para descansar antes del vuelo.</div>
+<div class="tl-tip">Tip: Aprovechen el lounge de Business Class — tiene duchas, buffet y zona de descanso. Perfecto para refrescarse antes del vuelo largo de regreso.</div>
+</div>
+</div>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Alojamiento</div>
+<h4>Sin hotel esta noche</h4>
+<p>El vuelo de regreso sale a las 02:00 de PVG. Después de cenar, ir directo al aeropuerto y usar el Business Class Lounge de China Eastern para descansar.</p>
+<p>Opción: Airport hotel (¥300-400) si prefieren una cama.</p>
+</div>
+<div class="card transport-card">
+<div class="card-label">Transporte</div>
+<h4>Zhangjiajie → Shanghái</h4>
+<p><strong>Vuelo directo</strong></p>
+<p>DYG → PVG · ~2h</p>
+<p>~¥1,200/pers (~$167)</p>
+<p>Total 2 pers: ¥2,400 (~$333)</p>
+</div>
+<div class="card tip-card">
+<div class="card-label">Puente de vidrio</div>
+<h4>Números impresionantes</h4>
+<p>Largo: 430m. Alto: 300m sobre el suelo. Ancho: 6m. 99 paneles de vidrio triple capa (cada uno soporta 800kg). Inaugurado en 2016. Récord Guinness como el puente de vidrio más largo y alto del mundo.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DÍA 13 -->
+<section class="day" id="dia13">
+<div class="day-hero" style="background-image:linear-gradient(135deg,var(--ink),var(--crimson))">
+<div class="day-hero-content">
+<div class="day-badge">DÍA 13</div>
+<h2>Lunes 18 de Mayo — Regreso a Buenos Aires</h2>
+<p class="day-sub">Shanghái → Auckland → Buenos Aires · Fin de la aventura</p>
+</div>
+</div>
+<div class="day-body">
+<div class="day-main">
+<div class="timeline">
+<div class="tl-item">
+<div class="tl-time">02:00</div>
+<div class="tl-title">Despegue PVG → Auckland (MU 0745)</div>
+<div class="tl-desc">Vuelo China Eastern Business Class. Duración: 11h 30min. Servicio de comida completa, cama reclinable, amenity kit. Llegar descansados a Auckland.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">17:30</div>
+<div class="tl-title">Escala en Auckland, Nueva Zelanda</div>
+<div class="tl-desc">Cambio de equipo. Espera ~2 horas. Posible cambio de equipaje. Terminal internacional del aeropuerto de Auckland.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">19:30</div>
+<div class="tl-title">Despegue Auckland → Buenos Aires (MU 0745)</div>
+<div class="tl-desc">Último tramo. 12 horas de vuelo cruzando el Pacífico Sur. Business Class para llegar lo más descansados posible.</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">16:30</div>
+<div class="tl-title">¡Llegada a Ezeiza! 🇦🇷</div>
+<div class="tl-desc">Bienvenidos de vuelta a Buenos Aires. Llegada a las 16:30 hora local del lunes 18 de mayo. Recuperar equipaje y volver a casa con recuerdos inolvidables de China.</div>
+</div>
+</div>
+<p style="text-align:center;margin:2rem 0;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold)">一路平安 — Yí lù píng'ān — ¡Buen viaje de regreso!</p>
+</div>
+<div class="day-aside">
+<div class="card">
+<div class="card-label">Vuelo de regreso</div>
+<h4>China Eastern MU 0745</h4>
+<p>PVG → AKL → EZE</p>
+<p>Business Class · Boeing 777-300ER</p>
+<p>Reserva: LFDVOI / MCGJ5G</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRESUPUESTO -->
+<section class="section" id="presupuesto">
+<p class="section-label">Presupuesto estimado</p>
+<h2>Costos totales — 2 Viajeros</h2>
+<p class="section-intro">Todos los precios son estimados en base a tarifas de mayo 2025. Pueden variar. Tipo de cambio: 1 USD ≈ 7.2 CNY.</p>
+<table class="budget-table">
+<thead><tr><th>Categoría</th><th>Detalle</th><th class="num">CNY (¥)</th><th class="num">USD ($)</th></tr></thead>
+<tbody>
+<tr><td>Hospedaje</td><td>11 noches, habitación doble, 4★ con desayuno</td><td class="num">¥7,110</td><td class="num">$988</td></tr>
+<tr><td>Trenes alta velocidad</td><td>3 tramos × 2 personas (1ra clase)</td><td class="num">¥4,354</td><td class="num">$605</td></tr>
+<tr><td>Vuelos internos</td><td>2 vuelos × 2 personas</td><td class="num">¥4,400</td><td class="num">$611</td></tr>
+<tr><td>Entradas y atracciones</td><td>Todos los sitios × 2 personas</td><td class="num">¥3,208</td><td class="num">$446</td></tr>
+<tr><td>Transporte local</td><td>Taxis, metro, buses (12 días)</td><td class="num">¥3,000</td><td class="num">$417</td></tr>
+<tr><td>Alimentación</td><td>Almuerzos + cenas × 2 pers × 12 días</td><td class="num">¥6,240</td><td class="num">$867</td></tr>
+<tr><td>Varios</td><td>SIM cards, souvenirs, imprevistos</td><td class="num">¥1,700</td><td class="num">$236</td></tr>
+<tr><td><strong>TOTAL</strong></td><td><strong>Para Santiago e Ignacio Fasan</strong></td><td class="num"><strong>¥30,012</strong></td><td class="num"><strong>$4,168</strong></td></tr>
+</tbody>
+</table>
+<p style="color:var(--stone);font-size:.85rem;margin-top:1rem">* No incluye vuelos internacionales Buenos Aires-Shanghái (ya reservados). Desayunos incluidos en hoteles. Promedio por persona: ~$2,084 USD. <strong>Nota importante:</strong> Mayo 1-5 es feriado del Día del Trabajo en China (Golden Week). Ustedes llegan el 6 de mayo — justo después del pico. ¡Excelente timing!</p>
+</section>
+
+<!-- TIPS -->
+<section class="section" id="tips">
+<p class="section-label">Guía del experto</p>
+<h2>Tips Esenciales para China</h2>
+<div class="tips-grid">
+<div class="tip-box">
+<h4>📱 Tecnología</h4>
+<ul>
+<li>Instalar VPN ANTES de llegar (ExpressVPN, NordVPN). En China no se descarga.</li>
+<li>Google, WhatsApp, Instagram, Facebook NO funcionan sin VPN.</li>
+<li>WeChat es esencial: chat, pagos, taxi, todo.</li>
+<li>Alipay permite pagar con tarjeta extranjera vinculada.</li>
+<li>Baidu Maps en vez de Google Maps.</li>
+<li>Trip.com para reservar trenes y hoteles.</li>
+</ul>
+</div>
+<div class="tip-box">
+<h4>💰 Dinero</h4>
+<ul>
+<li>Moneda: Yuan/RMB (¥). 1 USD ≈ 7.2 CNY.</li>
+<li>China es casi 100% cashless — se paga todo con QR.</li>
+<li>Configurar Alipay con tarjeta Visa/Mastercard internacional.</li>
+<li>Llevar algo de efectivo (¥2,000-3,000) para emergencias y puestos pequeños.</li>
+<li>ATMs de Bank of China aceptan tarjetas internacionales.</li>
+<li>No se acostumbra dejar propina en China.</li>
+</ul>
+</div>
+<div class="tip-box">
+<h4>📋 Visa y documentos</h4>
+<ul>
+<li>Ciudadanos argentinos: verificar requisitos de visa actualizados para 2026.</li>
+<li>China ha expandido su lista visa-free — consultar Consulado de China en Buenos Aires.</li>
+<li>Pasaporte con 6+ meses de validez y 2 páginas en blanco.</li>
+<li>Llevar copias digitales de pasaporte y reservas.</li>
+<li>Seguro de viaje obligatorio recomendado.</li>
+<li>Registrarse en la policía local dentro de 24h (los hoteles lo hacen automáticamente).</li>
+<li><strong>IMPORTANTE:</strong> Reservar Ciudad Prohibida, Tiananmen y Base de Pandas con MUCHA anticipación online.</li>
+</ul>
+</div>
+<div class="tip-box">
+<h4>🗣 Idioma</h4>
+<ul>
+<li>Muy poca gente habla inglés fuera de hoteles internacionales.</li>
+<li>Descargar Google Translate con paquete chino offline.</li>
+<li>Llevar la dirección del hotel escrita en chino.</li>
+<li>Frases útiles: Nǐ hǎo (Hola), Xièxie (Gracias), Duōshǎo qián? (¿Cuánto cuesta?), Bù yào (No quiero), Cèsuǒ zài nǎ? (¿Dónde está el baño?)</li>
+<li>Mostrar fotos de la comida en el celular para pedir en restaurantes.</li>
+</ul>
+</div>
+<div class="tip-box">
+<h4>🌡 Clima en Mayo</h4>
+<ul>
+<li>Shanghái: 18-25°C, posibles lluvias.</li>
+<li>Pekín: 15-28°C, seco y agradable.</li>
+<li>Xi'an: 15-28°C, soleado.</li>
+<li>Chengdú: 17-26°C, húmedo, nublado.</li>
+<li>Zhangjiajie: 18-27°C, posible niebla (¡mejor para fotos!).</li>
+<li>Llevar: ropa en capas, paraguas compacto, protector solar.</li>
+</ul>
+</div>
+<div class="tip-box">
+<h4>⚕ Salud y seguridad</h4>
+<ul>
+<li>China es muy segura para turistas — bajo índice de crimen.</li>
+<li>No beber agua del grifo — agua embotellada ¥2-3.</li>
+<li>Llevar kit médico: antidiarreicos, analgésicos, band-aids.</li>
+<li>Comida callejera: elegir puestos con mucha rotación de clientes.</li>
+<li>Cuidado con el picante en Sichuan — empezar suave.</li>
+<li>Emergencias: 110 (policía), 120 (ambulancia), 119 (bomberos).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- PACKING -->
+<section class="section">
+<p class="section-label">Preparación</p>
+<h2>Lista de equipaje recomendada</h2>
+<div class="tips-grid">
+<div class="tip-box">
+<h4>Ropa</h4>
+<ul>
+<li>Ropa cómoda y liviana (capas para temperaturas variables)</li>
+<li>Zapatillas cómodas para caminar (Gran Muralla, Zhangjiajie)</li>
+<li>Campera liviana impermeable</li>
+<li>Gorra o sombrero para el sol</li>
+<li>1 cambio semi-formal (cenas especiales)</li>
+</ul>
+</div>
+<div class="tip-box">
+<h4>Tecnología</h4>
+<ul>
+<li>Adaptador de enchufe universal (China usa Tipo A/I, 220V)</li>
+<li>Power bank grande (20,000mAh+)</li>
+<li>Cable USB-C largo</li>
+<li>Auriculares para trenes/vuelos</li>
+<li>Cámara o celular con buena cámara</li>
+</ul>
+</div>
+<div class="tip-box">
+<h4>Esenciales</h4>
+<ul>
+<li>Pasaporte + copias en papel y digital</li>
+<li>Seguro de viaje impreso</li>
+<li>Pañuelos de papel (baños públicos no siempre tienen)</li>
+<li>Protector solar SPF 50+</li>
+<li>Botiquín básico + antidiarreico</li>
+<li>Candado pequeño para mochilas</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- LINKS ÚTILES -->
+<section class="section" id="links">
+<p class="section-label">Recursos</p>
+<h2>Links útiles para planificar</h2>
+<div class="tips-grid">
+<div class="tip-box">
+<h4>Reservas y tickets</h4>
+<ul>
+<li><a href="https://gugong.ktmtech.cn/" target="_blank">Ciudad Prohibida — Reserva tickets</a></li>
+<li><a href="https://en.mutianyugreatwall.com/reservation-center/tickets" target="_blank">Gran Muralla Mutianyu — Tickets</a></li>
+<li><a href="https://m.panda.org.cn/en/service/ticket/" target="_blank">Base de Pandas Chengdú — Tickets</a></li>
+<li><a href="https://www.12306.cn/en/" target="_blank">12306 — Trenes de China (oficial)</a></li>
+<li><a href="https://us.trip.com/" target="_blank">Trip.com — Hoteles, trenes y vuelos</a></li>
+</ul>
+</div>
+<div class="tip-box">
+<h4>Guías de viaje</h4>
+<ul>
+<li><a href="https://www.chinahighlights.com/travelguide/2-weeks-china-itinerary.htm" target="_blank">China Highlights — Itinerarios 2 semanas</a></li>
+<li><a href="https://hellochinatrip.com/china-travel-guide-2025/" target="_blank">China Travel Guide 2026</a></li>
+<li><a href="https://wildgreatwall.com/booking-attractions-in-beijing-guide/" target="_blank">Guía de tickets Pekín 2026</a></li>
+<li><a href="https://www.cn-zhangjiajie.com/view-1-4736.html" target="_blank">Zhangjiajie — Precios actualizados 2026</a></li>
+<li><a href="https://fanketravel.com/blogs/how-to-plan-a-trip-to-china/plan-your-first-trip-to-china-2025-2026-10-things-to-know" target="_blank">10 cosas que saber antes de ir a China</a></li>
+</ul>
+</div>
+<div class="tip-box">
+<h4>Hoteles recomendados</h4>
+<ul>
+<li><a href="https://www.booking.com/district/cn/shanghai/bund.html" target="_blank">Hoteles en El Bund, Shanghái</a></li>
+<li><a href="https://all.accor.com/hotel/B6K7/index.en.shtml" target="_blank">Novotel Beijing Peace</a></li>
+<li><a href="https://www.ihg.com/holidayinnexpress/hotels/us/en/xian/siabt/hoteldetail" target="_blank">Holiday Inn Express Xi'an Bell Tower</a></li>
+<li><a href="https://www.hilton.com/en/hotels/ctujjgi-hilton-garden-inn-chengdu-chunxi-road-center/" target="_blank">Hilton Garden Inn Chengdu Chunxi</a></li>
+<li><a href="https://www.hilton.com/en/hotels/dyggigi-hilton-garden-inn-zhangjiajie-wulingyuan/" target="_blank">Hilton Garden Inn Zhangjiajie</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<p style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);margin-bottom:.5rem">中国 2026</p>
+<p>Itinerario preparado para <strong class="gold">Santiago Raúl Fasan</strong> &amp; <strong class="gold">Ignacio Guillermo Fasan</strong></p>
+<p style="margin-top:.5rem">5 de Mayo — 18 de Mayo, 2026 · Shanghái · Pekín · Xi'an · Chengdú · Zhangjiajie</p>
+<p style="margin-top:1.5rem;font-size:.75rem;opacity:.5">Precios estimados basados en tarifas 2025-2026. Verificar disponibilidad y precios actualizados antes del viaje.<br>Tipo de cambio referencia: 1 USD ≈ 7.2 CNY</p>
+<p style="margin-top:1rem;font-size:.75rem;opacity:.5">一路顺风 · Buen viaje · Have a safe trip</p>
+</footer>
+
+<script>
+// Smooth scroll for nav links
+document.querySelectorAll('.nav a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{
+e.preventDefault();
+const t=document.querySelector(a.getAttribute('href'));
+if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+});
+});
+// Highlight active nav on scroll
+const sections=document.querySelectorAll('.day,.section');
+const navLinks=document.querySelectorAll('.nav a');
+window.addEventListener('scroll',()=>{
+let current='';
+sections.forEach(s=>{
+if(window.scrollY>=s.offsetTop-100)current=s.id;
+});
+navLinks.forEach(l=>{
+l.classList.remove('active');
+if(l.getAttribute('href')==='#'+current)l.classList.add('active');
+});
+},{passive:true});
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.style.opacity='1';
+e.target.style.transform='translateY(0)';
+}
+});
+},{threshold:0.1});
+document.querySelectorAll('.tl-item,.card,.tip-box').forEach(el=>{
+el.style.opacity='0';
+el.style.transform='translateY(20px)';
+el.style.transition='opacity .5s ease, transform .5s ease';
+observer.observe(el);
+});
+// Image error fallback
+document.querySelectorAll('.day-hero').forEach(el=>{
+const img=new Image();
+const bg=el.style.backgroundImage;
+const url=bg.match(/url\(['"]?(.+?)['"]?\)/);
+if(url&&url[1]){
+img.onerror=()=>{el.style.backgroundImage='linear-gradient(135deg,#1C1917,#B91C1C)';};
+img.src=url[1];
+}
+});
+</script>
+</body>
+</html>
